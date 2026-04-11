@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metodologias | SOS Gestores</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Montserrat', 'sans-serif'], serif: ['Playfair Display', 'serif'] },
+                    colors: { brand: { black: '#050505', dark: '#0c0c0c', gray: '#1f1f1f', gold: '#C5A059', 'gold-hover': '#A68545' } },
+                    letterSpacing: { widest: '.2em' },
+                    animation: { 'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite', 'float': 'float 6s ease-in-out infinite' },
+                    keyframes: {
+                        float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-15px)' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #050505; color: #d1d5db; overflow-x: hidden; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .glass-panel { background: rgba(12, 12, 12, 0.5); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(197, 160, 89, 0.1); transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1); }
+        .glass-panel-hover { transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1); cursor: default; }
+        .glass-panel-hover:hover { border-color: rgba(197, 160, 89, 0.8); box-shadow: 0 15px 40px -10px rgba(197, 160, 89, 0.3), inset 0 0 20px rgba(197, 160, 89, 0.1); transform: translateY(-10px); background: rgba(20, 20, 20, 0.95); z-index: 20; }
+        
+        .gold-gradient-text { background: linear-gradient(135deg, #E6D08B 0%, #C5A059 50%, #8A6D3B 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: gradientShift 4s ease infinite; }
+        @keyframes gradientShift { 0% { background-position: 0% center; } 50% { background-position: 100% center; } 100% { background-position: 0% center; } }
+        
+        .btn-glow { position: relative; overflow: hidden; z-index: 1; }
+        .btn-glow::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); transition: left 0.7s ease; z-index: -1; }
+        .btn-glow:hover::before { left: 100%; }
+
+        .img-reveal-wrapper { position: relative; overflow: hidden; }
+        .img-reveal-wrapper::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #C5A059; transform-origin: left; transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1); z-index: 2; }
+        .img-reveal-wrapper.revealed::after { transform: scaleX(0); transform-origin: right; }
+        .img-zoom { transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1), filter 1s ease; filter: grayscale(80%) brightness(0.7); }
+        .group:hover .img-zoom { transform: scale(1.08) rotate(1deg); filter: grayscale(0%) brightness(1); }
+
+        .reveal-up { opacity: 0; transform: translateY(50px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-left { opacity: 0; transform: translateX(-50px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-right { opacity: 0; transform: translateX(50px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-scale { opacity: 0; transform: scale(0.9); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .active { opacity: 1; transform: translate(0) scale(1); }
+        
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+
+        .watermark { position: absolute; font-size: 18rem; font-weight: 900; font-family: 'Playfair Display', serif; color: rgba(255,255,255,0.02); line-height: 1; z-index: 0; top: -50px; left: -50px; pointer-events: none; user-select: none; }
+        .watermark-right { left: auto; right: -50px; }
+
+        .bg-parallax-hero { background-image: linear-gradient(rgba(5, 5, 5, 0.85), rgba(5, 5, 5, 0.95)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop'); background-attachment: fixed; background-position: center; background-size: cover; }
+        @supports (-webkit-touch-callout: none) { .bg-parallax-hero { background-attachment: scroll; } }
+        .texture-hexa { background-image: url("data:image/svg+xml,%3Csvg width='60' height='103.92304845413264' viewBox='0 0 60 103.92304845413264' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 103.92304845413264L0 86.60254037844386V51.96152422706632L30 34.64101615137754L60 51.96152422706632V86.60254037844386zM30 69.28203230275508L15 60.62177826491071V43.30127018922193L30 34.64101615137754L45 43.30127018922193V60.62177826491071z' fill='%23C5A059' fill-opacity='0.02' fill-rule='evenodd'/%3E%3C/svg%3E"); }
+        .texture-topographic { background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23C5A059' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E"); }
+        .glow-text { animation: textGlow 2s infinite alternate; }
+        @keyframes textGlow { 0% { text-shadow: 0 0 10px rgba(197,160,89,0.1); } 100% { text-shadow: 0 0 25px rgba(197,160,89,0.5); } }
+    </style>
+</head>
+<body class="font-sans text-gray-300 bg-brand-black antialiased selection:bg-brand-gold selection:text-black overflow-x-hidden">
+
+    <div class="fixed inset-0 opacity-[0.015] pointer-events-none mix-blend-overlay" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E'); z-index: 50;"></div>
+
+    <a href="https://wa.me/5511982556966?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20as%20metodologias." target="_blank" class="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 bg-brand-gold rounded-full text-brand-black hover:bg-white hover:scale-110 transition-all duration-500 shadow-[0_0_30px_rgba(197,160,89,0.5)] group">
+        <iconify-icon icon="ph:whatsapp-logo-light" class="text-3xl"></iconify-icon>
+        <div class="absolute inset-0 rounded-full border border-brand-gold animate-pulse-slow"></div>
+    </a>
+
+    <nav class="fixed w-full glass-panel border-b-0 border-white/5 z-40 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24">
+                <a href="index.html" class="flex-shrink-0 flex items-center gap-3 cursor-pointer">
+                    <img src="https://i.ibb.co/BXGWYqp/logo.png" alt="SOS Gestores" class="h-10 sm:h-12 w-auto object-contain drop-shadow-[0_0_15px_rgba(197,160,89,0.3)]">
+                </a>
+                <div class="hidden md:flex space-x-10 items-center">
+                    <a href="index.html" class="text-xs uppercase tracking-widest text-gray-400 hover:text-brand-gold transition duration-300">Home</a>
+                    <a href="metodologias.html" class="text-xs uppercase tracking-widest text-brand-gold font-semibold transition duration-300 border-b border-brand-gold pb-1">A Metodologia</a>
+                    <a href="especializacoes.html" class="text-xs uppercase tracking-widest text-gray-400 hover:text-brand-gold transition duration-300">Especializações</a>
+                    <a href="servicos.html" class="text-xs uppercase tracking-widest text-gray-400 hover:text-brand-gold transition duration-300">Serviços</a>
+                    <a href="https://wa.me/5511982556966?text=Olá,%20gostaria%20de%20agendar%20uma%20análise%20profunda." target="_blank" class="btn-glow border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-black px-6 py-3 text-xs uppercase tracking-widest font-semibold transition-all duration-500">
+                        Solicitar Análise
+                    </a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-gold focus:outline-none p-2">
+                        <iconify-icon icon="ph:list-light" class="text-3xl"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden absolute top-24 left-0 w-full glass-panel border-t border-white/10 flex-col items-center py-8 space-y-6 md:hidden">
+            <a href="index.html" class="text-sm uppercase tracking-widest text-gray-300 hover:text-brand-gold transition duration-300 mobile-link">Home</a>
+            <a href="metodologias.html" class="text-sm uppercase tracking-widest text-brand-gold font-semibold transition duration-300 mobile-link">A Metodologia</a>
+            <a href="especializacoes.html" class="text-sm uppercase tracking-widest text-gray-300 hover:text-brand-gold transition duration-300 mobile-link">Especializações</a>
+            <a href="servicos.html" class="text-sm uppercase tracking-widest text-gray-300 hover:text-brand-gold transition duration-300 mobile-link">Serviços</a>
+            <a href="https://wa.me/5511982556966" target="_blank" class="border border-brand-gold text-brand-gold px-8 py-4 text-xs uppercase tracking-widest font-semibold mt-4 mobile-link">
+                Solicitar Análise
+            </a>
+        </div>
+    </nav>
+
+    <header class="relative pt-40 pb-24 lg:pt-56 lg:pb-32 bg-parallax-hero overflow-hidden border-b border-white/10">
+        <div class="absolute inset-0 bg-brand-black/80"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center reveal-up">
+            <div class="inline-flex items-center justify-center gap-3 mb-6">
+                <div class="w-12 h-[1px] bg-brand-gold"></div>
+                <span class="text-brand-gold text-xs uppercase tracking-widest font-medium">Engenharia de Resultados</span>
+                <div class="w-12 h-[1px] bg-brand-gold"></div>
+            </div>
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-tight mb-6 drop-shadow-lg">
+                Nossas <span class="gold-gradient-text italic font-light">Metodologias</span>
+            </h1>
+            <p class="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto font-light leading-relaxed reveal-up delay-100">
+                Processos desenhados com precisão cirúrgica para setores que exigem alta performance, previsibilidade comercial e autoridade incontestável.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-24 sm:py-32 bg-brand-dark relative border-b border-white/5 texture-hexa overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row gap-16 items-center relative">
+                <div class="watermark reveal-left">01</div>
+                
+                <div class="w-full lg:w-1/2 relative group reveal-left delay-100">
+                    <div class="w-full h-[400px] sm:h-[550px] border border-white/10 relative img-reveal-wrapper">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-transparent to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2070&auto=format&fit=crop" alt="Polo EAD e Educação" class="w-full h-full object-cover img-zoom opacity-80">
+                        <div class="absolute -bottom-6 -right-6 z-20 glass-panel p-6 border-brand-gold/30 glass-panel-hover animate-float">
+                            <iconify-icon icon="ph:graduation-cap-light" class="text-5xl text-brand-gold"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/2 text-left relative z-10">
+                    <h2 class="font-serif text-4xl sm:text-5xl text-white mb-6 reveal-up">Método SOS Educação</h2>
+                    <p class="text-gray-400 font-light text-lg mb-10 leading-relaxed border-l-2 border-brand-gold pl-6 reveal-up delay-100">
+                        Metodologia estritamente validada para polos EAD e cursos profissionalizantes que desejam escalar sua base ativa.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
+                        <div class="glass-panel p-6 border-white/5 glass-panel-hover transition-colors group/card reveal-up delay-100">
+                            <iconify-icon icon="ph:users-three-light" class="text-3xl text-brand-gold mb-4 group-hover/card:scale-110 transition-transform"></iconify-icon>
+                            <h4 class="text-white text-sm uppercase tracking-widest font-bold mb-2">Captação de alunos</h4>
+                            <p class="text-xs font-light text-white group-hover/card:text-brand-gold transition-colors">Atração direcionada e eficiente todos os dias.</p>
+                        </div>
+                        <div class="glass-panel p-6 border-white/5 glass-panel-hover transition-colors group/card reveal-up delay-200">
+                            <iconify-icon icon="ph:shield-check-light" class="text-3xl text-brand-gold mb-4 group-hover/card:scale-110 transition-transform"></iconify-icon>
+                            <h4 class="text-white text-sm uppercase tracking-widest font-bold mb-2">Redução de evasão</h4>
+                            <p class="text-xs font-light text-white group-hover/card:text-brand-gold transition-colors">Retenção estratégica e acompanhamento contínuo.</p>
+                        </div>
+                        <div class="glass-panel p-6 border-white/5 glass-panel-hover transition-colors group/card reveal-up delay-300">
+                            <iconify-icon icon="ph:buildings-light" class="text-3xl text-brand-gold mb-4 group-hover/card:scale-110 transition-transform"></iconify-icon>
+                            <h4 class="text-white text-sm uppercase tracking-widest font-bold mb-2">Estrutura comercial</h4>
+                            <p class="text-xs font-light text-white group-hover/card:text-brand-gold transition-colors">Processos desenhados para alta conversão.</p>
+                        </div>
+                        <div class="glass-panel p-6 border-white/5 glass-panel-hover transition-colors group/card reveal-up delay-400">
+                            <iconify-icon icon="ph:trend-up-light" class="text-3xl text-brand-gold mb-4 group-hover/card:scale-110 transition-transform"></iconify-icon>
+                            <h4 class="text-white text-sm uppercase tracking-widest font-bold mb-2">Crescimento previsível</h4>
+                            <p class="text-xs font-light text-white group-hover/card:text-brand-gold transition-colors">Metas alcançáveis e escaláveis por semestre.</p>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/5511982556966?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20a%20metodologia%20em%20Educação." target="_blank" class="btn-glow inline-flex items-center gap-3 text-black bg-brand-gold uppercase tracking-widest text-xs font-bold transition-all px-10 py-5 hover:bg-white shadow-[0_0_30px_rgba(197,160,89,0.3)] w-full sm:w-auto justify-center reveal-up delay-400">
+                        Aplicar no meu polo <iconify-icon icon="ph:arrow-right-bold" class="text-lg"></iconify-icon>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 sm:py-32 bg-brand-black relative border-b border-white/5 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row-reverse gap-16 items-center relative">
+                <div class="watermark watermark-right reveal-right">02</div>
+                
+                <div class="w-full lg:w-1/2 relative group reveal-right delay-100">
+                    <div class="w-full h-[400px] sm:h-[550px] border border-white/10 relative img-reveal-wrapper">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-transparent to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?q=80&w=2070&auto=format&fit=crop" alt="Estética Automotiva Premium" class="w-full h-full object-cover img-zoom opacity-80">
+                        <div class="absolute -bottom-6 -left-6 z-20 glass-panel p-5 border-brand-gold/30 glass-panel-hover animate-float">
+                            <iconify-icon icon="ph:car-profile-light" class="text-5xl text-brand-gold"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/2 text-left relative z-10">
+                    <h2 class="font-serif text-4xl sm:text-5xl text-white mb-6 reveal-up">Método SOS Estética Automotiva</h2>
+                    <p class="text-gray-400 font-light text-lg mb-10 leading-relaxed border-l-2 border-brand-gold pl-6 reveal-up delay-100">
+                        Metodologia focada e aplicada diretamente para posicionar sua loja no mercado e aumentar brutalmente o faturamento.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
+                        <div class="glass-panel p-6 border-white/5 glass-panel-hover transition-colors group/card reveal-up delay-100">
+                            <iconify-icon icon="ph:star-light" class="text-3xl text-brand-gold mb-4 group-hover/card:scale-110 transition-transform"></iconify-icon>
+                            <h4 class="text-white text-sm uppercase tracking-widest font-bold mb-2">Posicionamento premium</h4>
+                            <p class="text-xs font-light text-white group-hover/card:text-brand-gold transition-colors">Atraia clientes que não brigam por preço.</p>
+                        </div>
+                        <div class="glass-panel p-6 border-white/5 glass-panel-hover transition-colors group/card reveal-up delay-200">
+                            <iconify-icon icon="ph:currency-dollar-light" class="text-3xl text-brand-gold mb-4 group-hover/card:scale-110 transition-transform"></iconify-icon>
+                            <h4 class="text-white text-sm uppercase tracking-widest font-bold mb-2">Aumento de ticket médio</h4>
+                            <p class="text-xs font-light text-white group-hover/card:text-brand-gold transition-colors">Estratégias para rentabilizar cada veículo.</p>
+                        </div>
+                        <div class="glass-panel p-6 border-white/5 glass-panel-hover transition-colors group/card reveal-up delay-300">
+                            <iconify-icon icon="ph:users-light" class="text-3xl text-brand-gold mb-4 group-hover/card:scale-110 transition-transform"></iconify-icon>
+                            <h4 class="text-white text-sm uppercase tracking-widest font-bold mb-2">Geração de clientes</h4>
+                            <p class="text-xs font-light text-white group-hover/card:text-brand-gold transition-colors">Fluxo contínuo de agendamentos no WhatsApp.</p>
+                        </div>
+                        <div class="glass-panel p-6 border-white/5 glass-panel-hover transition-colors group/card reveal-up delay-400">
+                            <iconify-icon icon="ph:instagram-logo-light" class="text-3xl text-brand-gold mb-4 group-hover/card:scale-110 transition-transform"></iconify-icon>
+                            <h4 class="text-white text-sm uppercase tracking-widest font-bold mb-2">Google e Instagram</h4>
+                            <p class="text-xs font-light text-white group-hover/card:text-brand-gold transition-colors">Presença digital forte e inquestionável.</p>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/5511982556966?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20a%20metodologia%20em%20Estética%20Automotiva." target="_blank" class="btn-glow inline-flex items-center gap-3 text-black bg-brand-gold uppercase tracking-widest text-xs font-bold transition-all px-10 py-5 hover:bg-white shadow-[0_0_30px_rgba(197,160,89,0.3)] w-full sm:w-auto justify-center reveal-up delay-400">
+                        Aplicar na minha loja <iconify-icon icon="ph:arrow-right-bold" class="text-lg"></iconify-icon>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 bg-brand-dark texture-topographic relative overflow-hidden border-t border-brand-gold/20">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-brand-black/90 pointer-events-none"></div>
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            
+            <div class="glass-panel p-12 sm:p-20 glass-panel-hover reveal-scale shadow-[0_0_50px_rgba(197,160,89,0.15)] group">
+                <div class="w-24 h-24 mx-auto rounded-full bg-brand-black border border-brand-gold/50 flex items-center justify-center mb-10 shadow-[0_0_30px_rgba(197,160,89,0.4)] group-hover:scale-110 transition-transform duration-500">
+                    <iconify-icon icon="ph:storefront-light" class="text-5xl text-brand-gold glow-text"></iconify-icon>
+                </div>
+                
+                <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-white mb-8 transition-colors duration-500">Método SOS – Negócios Locais</h2>
+                
+                <p class="text-lg sm:text-xl text-gray-300 font-light mb-12 leading-relaxed max-w-3xl mx-auto transition-colors duration-500">
+                    Sua empresa é de outro nicho? Aplicamos rigorosamente nossa metodologia para <strong class="text-brand-gold font-normal glow-text group-hover:text-black">qualquer negócio local</strong> que deseja crescer com estrutura corporativa e estratégia inteligente.
+                </p>
+                
+                <a href="https://wa.me/5511982556966?text=Olá,%20quero%20aplicar%20o%20Método%20SOS%20no%20meu%20negócio%20local." target="_blank" class="btn-glow inline-flex items-center justify-center w-full sm:w-auto bg-brand-black border border-brand-gold text-brand-gold px-12 py-6 uppercase tracking-widest text-xs sm:text-sm font-bold hover:bg-white hover:text-black transition-all duration-500">
+                    Quero aplicar no meu negócio 
+                    <iconify-icon icon="ph:arrow-right-bold" class="ml-3 text-lg"></iconify-icon>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="bg-[#020202] pt-20 sm:pt-24 pb-12 border-t border-brand-gold/20 relative texture-topographic">
+        <div class="absolute inset-0 bg-black/50 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 sm:gap-16 lg:gap-12 mb-16 sm:mb-20 text-center sm:text-left">
+                <div class="lg:col-span-1 flex flex-col items-center sm:items-start reveal-up">
+                    <img src="https://i.ibb.co/BXGWYqp/logo.png" alt="SOS Gestores" class="h-14 sm:h-16 w-auto object-contain mb-6 drop-shadow-[0_0_20px_rgba(197,160,89,0.3)]">
+                    <p class="text-gray-400 text-sm font-light leading-relaxed mb-8 max-w-xs sm:max-w-none">Avaliamos e estruturamos negócios locais maduros. Transformamos anos de mercado na autoridade e lucratividade que a sua empresa merece.</p>
+                    <div class="flex gap-4">
+                        <a href="https://www.instagram.com/sosgestores?igsh=bmh0ejZkem94bDFo" target="_blank" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:bg-brand-gold hover:text-black hover:border-brand-gold transition-all duration-300"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/share/18F3JZC9dW/?mibextid=wwXIfr" target="_blank" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:bg-brand-gold hover:text-black hover:border-brand-gold transition-all duration-300"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.linkedin.com/in/sos-gestores-consultoria-e-crescimento-local-sos-gestores-114031299?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:bg-brand-gold hover:text-black hover:border-brand-gold transition-all duration-300"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/5511982556966" target="_blank" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:bg-brand-gold hover:text-black hover:border-brand-gold transition-all duration-300"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center sm:items-start reveal-up delay-100">
+                    <h4 class="text-white font-serif text-xl mb-6">Navegação</h4>
+                    <ul class="space-y-4">
+                        <li><a href="index.html" class="text-gray-400 hover:text-brand-gold text-sm font-light transition-colors flex items-center justify-center sm:justify-start gap-2"><iconify-icon icon="ph:caret-right-light" class="text-[10px] text-brand-gold/50"></iconify-icon> Home</a></li>
+                        <li><a href="metodologias.html" class="text-gray-400 hover:text-brand-gold text-sm font-light transition-colors flex items-center justify-center sm:justify-start gap-2"><iconify-icon icon="ph:caret-right-light" class="text-[10px] text-brand-gold/50"></iconify-icon> A Metodologia</a></li>
+                        <li><a href="especializacoes.html" class="text-brand-gold text-sm font-light transition-colors flex items-center justify-center sm:justify-start gap-2"><iconify-icon icon="ph:caret-right-light" class="text-[10px] text-brand-gold/50"></iconify-icon> Especializações</a></li>
+                        <li><a href="servicos.html" class="text-gray-400 hover:text-brand-gold text-sm font-light transition-colors flex items-center justify-center sm:justify-start gap-2"><iconify-icon icon="ph:caret-right-light" class="text-[10px] text-brand-gold/50"></iconify-icon> Serviços</a></li>
+                        <li><a href="index.html#diagnostico" class="text-gray-400 hover:text-brand-gold text-sm font-light transition-colors flex items-center justify-center sm:justify-start gap-2"><iconify-icon icon="ph:caret-right-light" class="text-[10px] text-brand-gold/50"></iconify-icon> Análise Profunda</a></li>
+                    </ul>
+                </div>
+                <div class="flex flex-col items-center sm:items-start reveal-up delay-200">
+                    <h4 class="text-white font-serif text-xl mb-6">Fale Conosco</h4>
+                    <ul class="space-y-6">
+                        <li class="flex flex-col sm:flex-row items-center sm:items-start gap-2 sm:gap-4">
+                            <iconify-icon icon="ph:phone-light" class="text-brand-gold text-xl"></iconify-icon>
+                            <div>
+                                <p class="text-white text-sm font-medium mb-1">WhatsApp de Atendimento</p>
+                                <a href="https://wa.me/5511982556966" target="_blank" class="text-gray-400 hover:text-brand-gold text-sm font-light transition-colors">(11) 98255-6966</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex justify-center items-center text-[10px] sm:text-xs font-light text-gray-500 uppercase tracking-widest text-center reveal-up">
+                <p>&copy; 2026 SOS Gestores. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            var menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden'); menu.classList.add('flex');
+            } else {
+                menu.classList.add('hidden'); menu.classList.remove('flex');
+            }
+        });
+
+        var links = document.querySelectorAll('.mobile-link');
+        links.forEach(function(link) {
+            link.addEventListener('click', function() {
+                var menu = document.getElementById('mobile-menu');
+                menu.classList.add('hidden'); menu.classList.remove('flex');
+            });
+        });
+
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if(entry.target.classList.contains('img-reveal-wrapper')) {
+                        entry.target.classList.add('revealed');
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-scale, .img-reveal-wrapper').forEach((el) => {
+            observer.observe(el);
+        });
+
+        let lastScroll = 0;
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 100) {
+                navbar.classList.add('bg-brand-black/95', 'shadow-2xl');
+                navbar.classList.remove('bg-transparent', 'border-white/5');
+            } else {
+                navbar.classList.remove('bg-brand-black/95', 'shadow-2xl');
+                navbar.classList.add('bg-transparent', 'border-white/5');
+            }
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
